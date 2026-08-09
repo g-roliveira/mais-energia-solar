@@ -1,0 +1,331 @@
+project_id = "lwhlvqzqqcflxadwwmqe"
+
+[functions.create-vendedor-user]
+verify_jwt = false
+
+[functions.delete-user]
+verify_jwt = false
+
+[functions.generate-ai-insights]
+verify_jwt = false
+
+[functions.instagram-sync]
+verify_jwt = false
+
+[functions.lead-scoring]
+verify_jwt = false
+
+[functions.list-users-emails]
+verify_jwt = false
+
+[functions.process-whatsapp-automations]
+verify_jwt = false
+
+[functions.send-whatsapp-message]
+verify_jwt = false
+
+[functions.sync-taxas-bcb]
+verify_jwt = false
+
+[functions.sync-tarifas-aneel]
+verify_jwt = false
+
+[functions.wa-bg-worker]
+verify_jwt = false
+
+[functions.wa-instance-watchdog]
+verify_jwt = false
+
+[functions.sync-wa-profile-pictures]
+verify_jwt = false
+
+[functions.test-evolution-connection]
+verify_jwt = false
+
+[functions.webhook-lead]
+verify_jwt = false
+
+[functions.evolution-webhook]
+verify_jwt = false
+
+[functions.wati-webhook]
+verify_jwt = false
+
+[functions.process-webhook-events]
+verify_jwt = false
+
+[functions.process-wa-outbox]
+verify_jwt = false
+
+[functions.check-wa-instance-status]
+verify_jwt = false
+
+
+[functions.process-wa-followups]
+verify_jwt = false
+
+[functions.send-wa-reaction]
+verify_jwt = false
+
+[functions.sync-wa-history]
+verify_jwt = false
+
+[functions.update-user-email]
+verify_jwt = false
+
+[functions.create-tenant]
+verify_jwt = false
+
+[functions.activate-vendor-account]
+verify_jwt = false
+
+[functions.register-push-subscription]
+verify_jwt = false
+
+[functions.send-push-notification]
+verify_jwt = false
+
+[functions.generate-vapid-keys]
+verify_jwt = false
+
+[functions.send-wa-welcome]
+verify_jwt = false
+
+[functions.public-create-lead]
+verify_jwt = false
+
+[functions.admin-data-reset]
+verify_jwt = false
+
+[functions.integration-health-check]
+verify_jwt = false
+
+[functions.save-integration-key]
+verify_jwt = false
+
+[functions.ai-suggest-message]
+verify_jwt = false
+
+[functions.ai-proposal-explainer]
+verify_jwt = false
+
+[functions.ai-followup-planner]
+verify_jwt = false
+
+[functions.ai-conversation-summary]
+verify_jwt = false
+
+[functions.google-calendar-integration]
+verify_jwt = false
+
+[functions.generate-installation-report]
+verify_jwt = false
+
+[functions.resolve-wa-channel]
+verify_jwt = false
+
+[functions.writing-assistant]
+verify_jwt = false
+
+[functions.super-admin-action]
+verify_jwt = false
+
+[functions.proposal-generate]
+verify_jwt = false
+
+[functions.proposal-render]
+verify_jwt = false
+
+[functions.proposal-decision-notify]
+verify_jwt = false
+
+[functions.proposal-send]
+verify_jwt = false
+
+[functions.process-sla-alerts]
+verify_jwt = false
+
+[functions.ai-followup-intelligence]
+verify_jwt = false
+
+[functions.pipeline-automations]
+verify_jwt = false
+
+[functions.irradiance-import]
+verify_jwt = false
+
+[functions.irradiance-fetch]
+verify_jwt = false
+
+[functions.solar-dataset-import]
+verify_jwt = false
+
+[functions.nsrdb-lookup]
+verify_jwt = false
+
+[functions.nasa-power-lookup]
+verify_jwt = false
+
+[functions.asaas-test-connection]
+verify_jwt = false
+
+[functions.asaas-create-charge]
+verify_jwt = false
+
+[functions.asaas-webhook]
+verify_jwt = false
+
+[functions.wa-health-admin]
+verify_jwt = false
+
+[functions.extract-module-pdf]
+verify_jwt = false
+
+[functions.bulk-import-modules]
+verify_jwt = false
+
+[functions.fiscal-readiness-status]
+verify_jwt = false
+
+[functions.fiscal-municipal-services-sync]
+verify_jwt = false
+
+[functions.fiscal-invoice-schedule]
+verify_jwt = false
+
+[functions.fiscal-invoice-cancel]
+verify_jwt = false
+
+[functions.fiscal-webhook-ingest]
+verify_jwt = false
+
+[functions.facebook-lead-webhook]
+verify_jwt = false
+
+[functions.meta-facebook-diagnostics]
+verify_jwt = false
+
+[functions.meta-webhook-setup]
+verify_jwt = false
+
+[functions.generate-visit-report]
+verify_jwt = false
+
+
+[functions.monitoring-connect]
+verify_jwt = false
+
+[functions.monitoring-sync]
+verify_jwt = false
+
+[functions.monitor-alert-engine]
+verify_jwt = false
+
+[functions.billing-create-checkout]
+verify_jwt = false
+
+[functions.billing-webhook-asaas]
+verify_jwt = false
+
+[functions.billing-webhook-mercadopago]
+verify_jwt = false
+
+[functions.billing-webhook-stripe]
+verify_jwt = false
+
+[functions.growatt-api]
+verify_jwt = false
+
+[functions.mppt-string-engine]
+verify_jwt = false
+
+[functions.meta-ads-sync]
+verify_jwt = false
+
+[functions.google-contacts-integration]
+verify_jwt = false
+
+[functions.tuya-proxy]
+verify_jwt = false
+
+[functions.send-wa-presence]
+verify_jwt = false
+
+[functions.create-wa-instance]
+verify_jwt = false
+
+[functions.list-evolution-instances]
+verify_jwt = false
+
+[functions.get-wa-qrcode]
+verify_jwt = false
+
+[functions.docx-to-pdf]
+verify_jwt = false
+
+[functions.gotenberg-health]
+verify_jwt = false
+
+[functions.audit-variables-snapshot]
+verify_jwt = false
+
+[functions.tenant-backup]
+verify_jwt = false
+
+[functions.ai-generate]
+verify_jwt = false
+
+[functions.analyze-lead-intelligence]
+verify_jwt = false
+
+[functions.analyze-lead-intelligence-v2]
+verify_jwt = false
+
+[functions.reaquecimento-analyzer]
+verify_jwt = false
+
+[functions.process-fatura-pdf]
+verify_jwt = false
+
+[functions.check-billing-emails]
+verify_jwt = false
+
+[functions.gmail-oauth]
+verify_jwt = false
+
+[functions.billing-reading-alerts]
+verify_jwt = false
+
+[functions.notify-plant-offline]
+verify_jwt = false
+
+[functions.lead-scoring-cron]
+verify_jwt = false
+
+[functions.notify-consultores-weekly]
+verify_jwt = false
+
+[functions.suggest-formula]
+verify_jwt = false
+
+[functions.signature-send]
+verify_jwt = false
+
+[functions.signature-webhook]
+verify_jwt = false
+
+[functions.sync-projeto-funis]
+verify_jwt = false
+
+[functions.sm-promote]
+verify_jwt = false
+
+[functions.sm-migrate-chunk]
+verify_jwt = false
+
+[functions.sm-promote-custom-fields]
+verify_jwt = false
+
+[functions.sm-enrich-versoes]
+verify_jwt = false
+

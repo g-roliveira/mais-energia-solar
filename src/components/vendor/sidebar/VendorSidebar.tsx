@@ -1,0 +1,268 @@
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import {
+  LogOut,
+  Sun,
+  ChevronDown,
+  ChevronRight,
+} from "lucide-react";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarHeader,
+  SidebarFooter,
+  useSidebar,
+} from "@/components/ui/sidebar";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { PortalSwitcher } from "@/components/layout/PortalSwitcher";
+import { useLogo } from "@/hooks/useLogo";
+import {
+  VENDOR_SIDEBAR_SECTIONS,
+  type VendorSidebarSection,
+  type VendorMenuItem,
+} from "./vendorSidebarConfig";
+
+interface VendorSidebarProps {
+  activeTab: string;
+  vendedorNome: string;
+  isAdminMode?: boolean;
+  isViewingAsVendedor?: boolean;
+  onSignOut: () => void;
+  badgeCounts?: Record<string, number>;
+}
+
+function VendorSidebarItem({
+  item,
+  section,
+  isActive,
+  collapsed,
+  badgeCount,
+}: {
+  item: VendorMenuItem;
+  section: VendorSidebarSection;
+  isActive: boolean;
+  collapsed: boolean;
+  badgeCount: number;
+}) {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const asParam = searchParams.get("as");
+
+  const itemPath = `/consultor/${item.id}${asParam ? `?as=${asParam}` : ""}`;
+
+  const handleClick = (e: React.MouseEvent) => {
+    if (e.ctrlKey || e.metaKey) {
+      window.open(itemPath, '_blank');
+      return;
+    }
+    navigate(itemPath);
+  };
+
+  return (
+    <SidebarMenuItem>
+      <SidebarMenuButton
+        onClick={handleClick}
+        isActive={isActive}
+        tooltip={
+          item.description
+            ? `${item.title} — ${item.description}`
+            : item.title
+        }
+        className={`
+          transition-all duration-200 rounded-lg mx-1 my-px text-[13px]
+          ${
+            isActive
+              ? "bg-sidebar-primary/8 text-sidebar-primary font-semibold border-l-[3px] border-sidebar-primary"
+              : "text-sidebar-foreground-muted hover:bg-sidebar-accent hover:text-sidebar-foreground"
+          }
+        `}
+      >
+        <item.icon className={`h-[18px] w-[18px] shrink-0 sidebar-icon ${isActive ? 'text-sidebar-primary' : section.iconColor || 'text-sidebar-foreground-muted'}`} data-active={isActive} />
+        {item.description ? (
+          <div className="flex flex-col items-start min-w-0 flex-1">
+            <span className="text-[13px] truncate leading-tight">
+              {item.title}
+            </span>
+            <span className="text-[10px] opacity-55 font-normal truncate leading-tight">
+              {item.description}
+            </span>
+          </div>
+        ) : (
+          <span className="text-[13px] truncate flex-1">{item.title}</span>
+        )}
+        {badgeCount > 0 && !collapsed && (
+          <span className="relative flex shrink-0">
+            <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-50 ${
+              isActive ? "bg-background" : "bg-primary"
+            }`} />
+            <span className={`relative min-w-[20px] h-5 px-1 text-[10px] font-bold rounded-full flex items-center justify-center ${
+              isActive
+                ? "bg-background text-primary"
+                : "bg-primary text-primary-foreground"
+            }`}>
+              {badgeCount}
+            </span>
+          </span>
+        )}
+        {isActive && !collapsed && badgeCount === 0 && (
+          <ChevronRight className="h-3 w-3 opacity-50 shrink-0" />
+        )}
+      </SidebarMenuButton>
+    </SidebarMenuItem>
+  );
+}
+
+function VendorSidebarSectionGroup({
+  section,
+  activeTab,
+  badgeCounts,
+}: {
+  section: VendorSidebarSection;
+  activeTab: string;
+  badgeCounts?: Record<string, number>;
+}) {
+  const { state } = useSidebar();
+  const collapsed = state === "collapsed";
+  const LabelIcon = section.labelIcon;
+  const hasActiveItem = section.items.some((item) => item.id === activeTab);
+  const shouldBeOpen = hasActiveItem || section.defaultOpen !== false;
+
+  return (
+    <Collapsible defaultOpen={shouldBeOpen} className="group/collapsible">
+      <SidebarGroup className="mb-0 px-2 py-0.5">
+        <CollapsibleTrigger asChild>
+          <SidebarGroupLabel
+            className={`
+              text-[10px] font-bold uppercase tracking-[0.12em] px-3 py-2.5
+              flex items-center gap-2.5 cursor-pointer select-none
+              transition-all duration-200 ease-in-out
+              hover:bg-sidebar-accent rounded-lg
+              text-sidebar-foreground/70
+            `}
+          >
+            <div className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 ${section.indicatorClass || 'bg-sidebar-accent'}`}>
+              <LabelIcon className="h-3.5 w-3.5 sidebar-label-icon" />
+            </div>
+            {!collapsed && (
+              <>
+                <span className="flex-1">{section.label}</span>
+                <ChevronDown className="h-3 w-3 opacity-30 transition-transform duration-200 group-data-[state=closed]/collapsible:-rotate-90" />
+              </>
+            )}
+          </SidebarGroupLabel>
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <SidebarGroupContent>
+            <SidebarMenu className="gap-px mt-0.5 ml-4 pl-3 border-l border-sidebar-border/40">
+              {section.items.map((item) => (
+                <VendorSidebarItem
+                  key={item.id}
+                  item={item}
+                  section={section}
+                  isActive={activeTab === item.id}
+                  collapsed={collapsed}
+                  badgeCount={badgeCounts?.[item.id] || 0}
+                />
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </CollapsibleContent>
+      </SidebarGroup>
+    </Collapsible>
+  );
+}
+
+export function VendorSidebar({
+  activeTab,
+  vendedorNome,
+  isAdminMode,
+  isViewingAsVendedor,
+  onSignOut,
+  badgeCounts,
+}: VendorSidebarProps) {
+  const { state } = useSidebar();
+  const collapsed = state === "collapsed";
+  const logo = useLogo({ variant: "small" });
+
+  const displayName =
+    isAdminMode && !isViewingAsVendedor ? "Administrador" : vendedorNome;
+
+  return (
+    <Sidebar
+      collapsible="icon"
+      className="sidebar-premium border-0"
+    >
+      <SidebarHeader className="border-b border-sidebar-border/50 px-3 py-3.5">
+        <Link
+          to="/"
+          className="flex items-center gap-3 transition-all duration-200 hover:opacity-80"
+        >
+          {collapsed ? (
+            <div className="p-1.5 rounded-xl bg-primary/10 hover:bg-primary/15 transition-colors mx-auto">
+              <Sun className="h-5 w-5 text-primary" />
+            </div>
+          ) : (
+            <div className="flex items-center gap-3">
+              <img src={logo} alt="Logo" className="h-8 w-auto" />
+              <div className="flex flex-col">
+                <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-primary/80">
+                  Consultor
+                </span>
+              </div>
+            </div>
+          )}
+        </Link>
+      </SidebarHeader>
+
+      <SidebarContent className="scrollbar-thin py-2 space-y-0.5">
+        {VENDOR_SIDEBAR_SECTIONS.map((section) => (
+          <VendorSidebarSectionGroup
+            key={section.label}
+            section={section}
+            activeTab={activeTab}
+            badgeCounts={badgeCounts}
+          />
+        ))}
+      </SidebarContent>
+
+      <SidebarFooter className="border-t border-sidebar-border/50 p-3 space-y-2">
+        {!collapsed && (
+          <div className="px-3 py-2 rounded-lg bg-sidebar-accent/50 border border-sidebar-border/30">
+            <p className="text-[11px] text-sidebar-foreground/55 truncate font-medium">
+              {displayName}
+            </p>
+            {isAdminMode && (
+              <span className="text-[10px] text-primary font-medium">
+                Modo Admin
+              </span>
+            )}
+          </div>
+        )}
+        {!collapsed && <PortalSwitcher />}
+        <Button
+          variant="ghost"
+          size={collapsed ? "icon" : "default"}
+          onClick={onSignOut}
+          className={`
+            w-full justify-start gap-2 text-muted-foreground hover:text-destructive hover:bg-destructive/10
+            ${collapsed ? "justify-center px-0" : ""}
+          `}
+        >
+          <LogOut className="h-4 w-4 shrink-0" />
+          {!collapsed && <span className="text-sm">Sair</span>}
+        </Button>
+      </SidebarFooter>
+    </Sidebar>
+  );
+}
